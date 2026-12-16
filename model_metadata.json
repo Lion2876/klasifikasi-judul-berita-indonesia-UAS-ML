@@ -1,0 +1,60 @@
+{
+  "model_name": "Soft-Voting Ensemble (Hybrid Word+Char)",
+  "feature_engineering": "FeatureUnion(word TfidfVectorizer(1,2), char_wb TfidfVectorizer(3,5, min_df=2))",
+  "pipeline_steps": [
+    "feats",
+    "clf"
+  ],
+  "best_params_components": {
+    "mnb_hybrid": {
+      "clf__alpha": "0.02"
+    },
+    "lr_hybrid": {
+      "clf__C": "8.0",
+      "clf__class_weight": "balanced"
+    },
+    "svc_hybrid": {
+      "clf__estimator__C": "1.0",
+      "clf__estimator__class_weight": "smoothed_sqrt (p=0.5)"
+    }
+  },
+  "classes": [
+    "finance",
+    "food",
+    "health",
+    "hot",
+    "inet",
+    "news",
+    "oto",
+    "sport",
+    "travel"
+  ],
+  "train_samples": 5000,
+  "test_samples": 10000,
+  "cv_folds": 5,
+  "cv_metrics": {
+    "CV_Accuracy": 0.768,
+    "CV_Macro_F1": 0.7146,
+    "CV_Weighted_F1": 0.765,
+    "CV_Macro_Precision": 0.7454,
+    "CV_Macro_Recall": 0.6939,
+    "CV_Macro_F1_Std": 0.0139
+  },
+  "test_metrics": {
+    "Accuracy": 0.7847,
+    "Macro_F1": 0.7318,
+    "Weighted_F1": 0.7823,
+    "Macro_Precision": 0.756,
+    "Macro_Recall": 0.7145
+  },
+  "improvement_vs_initial_word_logreg": {
+    "accuracy_delta": 0.035,
+    "macro_f1_delta": 0.0306,
+    "net_fixed_test_samples": 350
+  },
+  "top2_accuracy": 0.8981,
+  "top3_accuracy": 0.9404,
+  "confidence_threshold": 0.5,
+  "high_confidence_accuracy": 0.8445,
+  "low_confidence_accuracy": 0.4188
+}
