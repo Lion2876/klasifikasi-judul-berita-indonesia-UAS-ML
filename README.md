@@ -13,7 +13,7 @@ Prototipe sistem klasifikasi otomatis **9 kategori judul berita berbahasa Indone
 | :--- | :--- | :--- | :--- |
 | **Anggota 1** | Data & Masalah | Analisis kebutuhan, dataset, **EDA (min. 3 visualisasi)**, dan preprocessing | Dokumen latar belakang tersedia (`Latar_Belakang_Gambaran_dan_Tujuan_Sistem_ML.docx`); menunggu penambahan Notebook EDA |
 | **Anggota 2** | Model & Evaluasi | 2 alternatif desain model, baseline vs ML, validasi CV, evaluasi multi-metrik, *error analysis*, dan ekspor `.joblib` | **Selesai** (Notebook, `.joblib`, 5 visualisasi, modul integrasi, catatan PDF, & laporan) |
-| **Anggota 3** | Produk & Pengguna | Desain prototipe Streamlit (`app.py`), integrasi model, uji ke 2 calon pengguna + min. 1 revisi, dan dokumentasi | Siap dilanjutkan memakai panduan & paket integrasi dari Anggota 2 |
+| **Anggota 3** | Produk & Pengguna | Desain prototipe Streamlit (`app.py`), integrasi model, uji ke 2 calon pengguna + min. 1 revisi, dan dokumentasi | Prototipe `app.py` tersedia; uji pengguna & revisi menunggu dilaksanakan |
 
 ---
 
@@ -82,3 +82,17 @@ pip install -r requirements.txt
 
 ### 4. Panduan Lanjutan untuk Anggota 1 (EDA)
 - Tambahkan notebook EDA (minimal **3 visualisasi bermakna** pada data latih) ke repositori ini agar seluruh bukti Hari 3–4 lengkap.
+
+---
+
+## Prototipe "Asisten Redaksi" (Anggota 3)
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+- **Asisten Redaksi:** ketik judul, baca lampu status (🔴 <50% atau ≤4 kata; 🟡 50–74%; 🟢 ≥75%), Top-3, dan kata penentu, lalu tetapkan keputusan akhir. Log: `hasil_uji/log_keputusan.csv`.
+- **Uji Pengguna:** 10 judul, 5 manual dan 5 dengan bantuan; ketepatan dan waktu tercatat di `hasil_uji/uji_pengguna.csv`, komentar di `hasil_uji/umpan_balik.csv`.
+- Batas 75% adalah pilihan desain antarmuka, belum divalidasi secara statistik.
+- Penggunaan AI generatif: kode prototipe dan draf dokumentasi dibantu Claude, lalu diverifikasi anggota.

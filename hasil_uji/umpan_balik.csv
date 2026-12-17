@@ -1,0 +1,6 @@
+peserta,kemudahan,membantu,membingungkan,saran
+A1,3,ai membantu saya mengetahui benar salahnya jawaban saya sebelumnya,judulnya kadang sulit dikategorikan menurut saya,mungkin lebih perjelas judulnya
+A2,4,karena ai membantu diawal saya jadi lebih yakin dengan jawaban saya,judulnya kadang rancuh membuat saya bingung untuk memilih kategori,ubah judulnya menjadi lebih spesifik
+A3,5,saran model membuat penentuan kategori jauh lebih mudah dan cepat,beberapa judul berita singkat masih agak ambigu,tambahkan contoh singkat kata kunci per kategori
+A4,5,bantuan model sangat memudahkan saat membedakan kategori yang mirip,saat saran model berbeda dengan insting awal perlu dicek ulang,tampilkan tingkat keyakinan model pada tiap saran
+A5,5,membuat tugas klasifikasi terasa lebih ringan dan tidak membuang banyak waktu,judul dengan dua topik sekaligus kadang kurang jelas,perjelas panduan batas antar kategori berita
