@@ -11,6 +11,18 @@ from panduan_integrasi_streamlit import LABEL_KATEGORI_ID as LABEL, muat_model, 
 BASE = Path(__file__).resolve().parent
 HASIL = BASE / "hasil_uji"
 SET = {"A": [5, 14, 24, 28, 34], "B": [3, 15, 26, 30, 35]}  # nomor di contoh_data_uji
+# Revisi 1: panduan batas kategori (umpan balik: kategori sulit dibedakan)
+PANDUAN = {
+    "news": "Peristiwa umum, politik, hukum, bencana",
+    "hot": "Selebritas dan hiburan",
+    "finance": "Ekonomi, bisnis, uang, BUMN",
+    "travel": "Wisata, destinasi, penerbangan",
+    "inet": "Teknologi, gawai, internet, sains",
+    "health": "Penyakit, gizi, kebugaran (termasuk makanan untuk kesehatan)",
+    "oto": "Kendaraan, termasuk balap motor/mobil",
+    "food": "Kuliner, resep, tempat makan",
+    "sport": "Olahraga selain balap bermotor; nama sponsor tidak menentukan",
+}
 
 st.set_page_config(page_title="Asisten Redaksi", page_icon="📰")
 
@@ -61,6 +73,9 @@ def halaman_asisten():
     h = prediksi(judul)
     st.subheader(f"Saran: {nama(h['kategori_utama'])}")
     panel_bantuan(h)
+    with st.expander("Panduan kategori"):
+        for k, isi in PANDUAN.items():
+            st.markdown(f"**{nama(k)}**: {isi}")
     saran = [t["kategori"] for t in h["top_k_kategori"]]
     opsi = saran + [k for k in LABEL if k not in saran]
     pilihan = st.selectbox("Keputusan akhir Anda", opsi, index=None, format_func=nama,
@@ -100,7 +115,9 @@ def halaman_uji():
     if mode == "bantuan":
         panel_bantuan(h)
     s.t0 = s.t0 or time.time()
-    pilihan = st.radio("Kategori", list(LABEL), index=None, format_func=nama, key=f"q{s.i}")
+    pilihan = st.radio("Kategori", list(LABEL), index=None, format_func=nama,
+                       captions=[PANDUAN[k] for k in LABEL], key=f"q{s.i}")
+    st.caption("Judul asli dari portal berita. Bila terasa masuk dua kategori, pilih topik yang paling dominan.")
     if st.button("Jawab", disabled=pilihan is None):
         simpan("uji_pengguna.csv", {
             "peserta": s.kode, "mode": mode, "set": set_, "no": no,

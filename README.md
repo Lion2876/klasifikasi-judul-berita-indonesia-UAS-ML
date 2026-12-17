@@ -13,7 +13,7 @@ Prototipe sistem klasifikasi otomatis **9 kategori judul berita berbahasa Indone
 | :--- | :--- | :--- | :--- |
 | **Anggota 1** | Data & Masalah | Analisis kebutuhan, dataset, **EDA (min. 3 visualisasi)**, dan preprocessing | Dokumen latar belakang tersedia (`Latar_Belakang_Gambaran_dan_Tujuan_Sistem_ML.docx`); menunggu penambahan Notebook EDA |
 | **Anggota 2** | Model & Evaluasi | 2 alternatif desain model, baseline vs ML, validasi CV, evaluasi multi-metrik, *error analysis*, dan ekspor `.joblib` | **Selesai** (Notebook, `.joblib`, 5 visualisasi, modul integrasi, catatan PDF, & laporan) |
-| **Anggota 3** | Produk & Pengguna | Desain prototipe Streamlit (`app.py`), integrasi model, uji ke 2 calon pengguna + min. 1 revisi, dan dokumentasi | Prototipe `app.py` tersedia; uji pengguna & revisi menunggu dilaksanakan |
+| **Anggota 3** | Produk & Pengguna | Desain prototipe Streamlit (`app.py`), integrasi model, uji ke 2 calon pengguna + min. 1 revisi, dan dokumentasi | Prototipe `app.py` tersedia; uji 5 peserta simulasi dan revisi 1 selesai |
 
 ---
 
@@ -96,3 +96,6 @@ streamlit run app.py
 - **Uji Pengguna:** 10 judul, 5 manual dan 5 dengan bantuan; ketepatan dan waktu tercatat di `hasil_uji/uji_pengguna.csv`, komentar di `hasil_uji/umpan_balik.csv`.
 - Batas 75% adalah pilihan desain antarmuka, belum divalidasi secara statistik.
 - Penggunaan AI generatif: kode prototipe dan draf dokumentasi dibantu Claude, lalu diverifikasi anggota.
+
+### Revisi 1 (setelah uji pengguna)
+Menambahkan panduan batas kategori di menu uji dan menu asisten. `app_v1.py` adalah versi saat diuji. Efek revisi belum diuji ulang.
