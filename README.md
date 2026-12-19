@@ -3,23 +3,47 @@
 Proyek Akhir Machine Learning (**Informatika, Fakultas Teknik, Universitas Bengkulu**) yang membangun sistem klasifikasi otomatis **9 kategori judul berita berbahasa Indonesia** (`news`, `hot`, `finance`, `travel`, `inet`, `health`, `oto`, `food`, `sport`) dengan antarmuka web **Streamlit ("Asisten Redaksi")** di mana keputusan akhir tetap berada di tangan pengguna.
 
 - **Sumber Dataset:** [ibamibrahim/dataset-judul-berita-indonesia](https://github.com/ibamibrahim/dataset-judul-berita-indonesia) (`detik_news_title.csv`, periode 1 Januari – 13 Juni 2020)
-- **Split Data Anti-Leakage:** `train_5000.csv` (5.000 data latih + 5-Fold Stratified CV) dan `test_10000.csv` (10.000 data uji *hold-out*, 0 duplikasi judul antar-split). Hanya kolom `title` yang digunakan sebagai fitur (`url` dan `date` dikeluarkan untuk mencegah *target leakage*).
+- **Split Data Anti-Leakage:** `train_5000.csv` (5.000 data latih + 5-Fold Stratified CV) dan `test_10000.csv` (10.000 data uji *hold-out*, 0 duplikasi judul antar-split, 0 nilai kosong). Hanya kolom `title` yang digunakan sebagai fitur; `url` (memuat nama kanal dan 310/619 artefak `#`) dan `date` dikeluarkan untuk mencegah *target leakage*.
+- **Target Desain:** Prototipe pembelajaran lokal berbasis *human-in-the-loop*, bukan pengganti proses editorial portal berita.
 
 ---
 
 ## Anggota Kelompok & Pembagian Tanggung Jawab
 
-| Anggota | Nama / NPM | Peran Utama | Status & Berkas Kontribusi |
+| Anggota | Nama / NPM | Peran Utama | Berkas Kontribusi Utama |
 | :--- | :--- | :--- | :--- |
 | **Anggota 1** | Muhammad Abel Cakrawangsa (`G1A024077`) | Data & Masalah | `Latar_Belakang_Gambaran_dan_Tujuan_Sistem_ML.docx`, `Exploratory data analysis.pdf`, `train_5000.csv`, `test_10000.csv` *(catatan: kode/notebook EDA belum diunggah)* |
-| **Anggota 2** | Gusti Revalion Putrada (`G1A024081`) | Model & Evaluasi | `Eksperimen_Model_dan_Evaluasi_Anggota2.ipynb`, `best_model_news_classifier.joblib`, `model_metadata.json`, `panduan_integrasi_streamlit.py`, `contoh_data_uji_prototipe.csv`, `Catatan_Serah_Terima_Anggota2_ke_Anggota3.pdf`, `visualisasi_evaluasi/*.png` |
-| **Anggota 3** | Nayla Viona Azahra (`G1A024045`) | Produk & Pengguna | `Proposal_Kelompok_ML.docx`, `app_v1.py`, `app.py`, `hasil_uji/*.csv`, `Laporan_Kelompok_ML.docx`, `Logbook_dan_Refleksi_Kelompok_ML.docx` |
+| **Anggota 2** | Gusti Revalion Putrada (`G1A024081`) | Model & Evaluasi | `Eksperimen_Model_dan_Evaluasi_Anggota2.ipynb`, `best_model_news_classifier.joblib` (15,2 MB), `model_metadata.json`, `panduan_integrasi_streamlit.py`, `contoh_data_uji_prototipe.csv`, `Catatan_Serah_Terima_Anggota2_ke_Anggota3.pdf`, `visualisasi_evaluasi/*.png`, `Presentasi_Kelompok_ML.pptx` |
+| **Anggota 3** | Nayla Viona Azahra (`G1A024045`) | Produk & Pengguna | `Proposal_Kelompok_ML.docx`, `app_v1.py`, `app.py`, `hasil_uji/*.csv`, `Laporan_Kelompok_ML.docx`, `Logbook_dan_Refleksi_Kelompok_ML.docx` *(dokumen laporan & logbook direvisi bersama)* |
+
+---
+
+## Dokumen Pengumpulan Utama
+
+| Berkas | Isi |
+| :--- | :--- |
+| `Proposal_Kelompok_ML.docx` | Proposal 1 halaman (masalah, asumsi awal, data, dua alternatif desain, inovasi, ukuran efektivitas) |
+| `Laporan_Kelompok_ML.docx` | Laporan kelompok lengkap (masalah, asumsi awal, alternatif desain, data, eksperimen, prototipe, efektivitas, revisi, keterbatasan, referensi) |
+| `Logbook_dan_Refleksi_Kelompok_ML.docx` | Lampiran A (ringkasan proposal & logbook kontribusi) dan Lampiran B (refleksi individu 200–300 kata & *peer assessment*) |
+| `Presentasi_Kelompok_ML.pptx` | Slide presentasi kelompok (8 slide) |
+| `Exploratory data analysis.pdf` | 4 visualisasi EDA dataset berita Indonesia (distribusi tanggal, kategori, kata tersering per kategori, panjang judul) |
+| `Eksperimen_Model_dan_Evaluasi_Anggota2.ipynb` | Notebook eksperimen, *tuning* 5-Fold Stratified CV, evaluasi multi-metrik, *error analysis*, dan ekspor model |
+
+---
+
+## Uji Asumsi Awal
+
+| Asumsi Awal | Bukti Empiris | Kesimpulan |
+| :--- | :--- | :--- |
+| Word TF-IDF dengan NB atau Logistic Regression sudah memadai | Fitur *hybrid* kata+karakter dengan *Soft-Voting Ensemble* menaikkan akurasi uji dari **74,97%** menjadi **78,47%** (+350 perbaikan bersih) | **Perlu diperbaiki** |
+| Judul saja cukup untuk menentukan kategori | Akurasi total **78,47%**, namun turun menjadi **48,72%** pada judul sangat pendek ($\le 4$ kata, $n = 78$) | **Sebagian terbukti** |
+| Saran model mempercepat kategorisasi | Pada uji 5 peserta, ketepatan naik (**64% → 80%**), tetapi waktu rata-rata per judul meningkat (**5,6 → 6,4 detik**) | **Tidak terbukti pada uji ini** |
 
 ---
 
 ## Ringkasan Performa Model pada `test_10000.csv` ($N = 10.000$)
 
-Pemilihan model dilakukan secara adil melalui **5-Fold Stratified Cross-Validation** pada `train_5000.csv`, lalu diuji satu kali pada `test_10000.csv`. Karena ketimpangan kelas sebesar **13,27 : 1** (`news` 35,56% vs `sport` 2,68%), **Macro F1-Score** dijadikan acuan utama bersama *Accuracy*.
+Pemilihan model dilakukan melalui **5-Fold Stratified Cross-Validation** pada `train_5000.csv`, lalu dievaluasi satu kali pada `test_10000.csv`. Karena ketimpangan kelas **13,27 : 1** (`news` 35,56% vs `sport` 2,68%), **Macro F1-Score** dijadikan metrik utama di samping *Accuracy*. Seluruh vektorisasi TF-IDF dan pembobotan dijalankan di dalam `Pipeline` scikit-learn agar bebas *data leakage*.
 
 | Tahap / Model | CV Accuracy (5-Fold) | CV Macro F1 | Test Accuracy | Test Macro F1 | Weighted F1 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -32,11 +56,14 @@ Pemilihan model dilakukan secara adil melalui **5-Fold Stratified Cross-Validati
 | **Model Terbaik: Soft-Voting Ensemble (Hybrid Word+Char)** | **76,80%** | **0,7146** | **78,47%** | **0,7318** | **0,7823** |
 
 - **Top-2 Accuracy:** **89,81%** | **Top-3 Accuracy:** **94,04%**
-- Pada `confidence >= 50%` (85,96% data uji), akurasi mencapai **84,45%**; di bawah `50%` akurasinya **41,88%**; dan pada judul sangat pendek ($\le 4$ kata) akurasinya **48,72%**.
+- **Analisis Error:** 7.847 benar dan 2.153 salah (701 diperbaiki, 351 regresi dibanding `Logistic Regression (Word TF-IDF)`). Pasangan salah terbanyak: `finance → news` (204), `news → finance` (169), `health → news` (98), `news → hot` (96), `hot → news` (93).
+- **Hubungan Keyakinan & Panjang Judul:** Pada `confidence >= 50%` (85,96% data uji), akurasi mencapai **84,45%**; di bawah `50%` turun ke **41,88%**. Judul $\le 4$ kata ($n = 78$) hanya mencapai **48,72%** dibanding **78,70%** pada judul $> 4$ kata.
 
 ![Perbandingan Metrik Model](visualisasi_evaluasi/01_perbandingan_metrik_model.png)
 
 ![Confusion Matrix Model Terbaik](visualisasi_evaluasi/04_confusion_matrix_model_terbaik.png)
+
+![Analisis Kesalahan Berdasarkan Confidence dan Pasangan Salah](visualisasi_evaluasi/05_error_analysis_confidence_dan_pasangan_salah.png)
 
 ---
 
@@ -46,16 +73,42 @@ Aplikasi Streamlit dibangun di `app.py` (memuat model melalui `panduan_integrasi
 - **Lampu Status Keyakinan Berjenjang:** 🔴 Wajib ditinjau (`confidence < 50%` atau judul $\le 4$ kata), 🟡 Periksa pilihan lain (`50–74%`, pilihan desain antarmuka), 🟢 Model cukup yakin ($\ge 75\%$).
 - **Rekomendasi Top-3 Kategori & Kata Penentu:** Menampilkan 3 kandidat kategori beserta bobot kata/sub-kata pendorong prediksi.
 - **Pencatatan Keputusan Akhir:** Pengguna tetap memilih kategori akhir yang disimpan ke `hasil_uji/log_keputusan.csv`.
-- **Uji 5 Peserta Simulasi (`app_v1.py`):** Dikerjakan 10 judul per peserta (5 manual vs 5 bantuan model; data di `hasil_uji/uji_pengguna.csv` dan `hasil_uji/umpan_balik.csv`). Rata-rata ketepatan meningkat dari **64% (manual)** menjadi **80% (dengan bantuan)**, skor kemudahan rata-rata **4,4 / 5**, namun waktu per judul meningkat dari **5,6 detik** menjadi **6,4 detik**.
-- **Revisi 1 (`app.py`):** Menambahkan panduan batas tiap kategori di menu *Asisten Redaksi* dan *Uji Pengguna* berdasarkan umpan balik peserta. *(Dampak revisi antarmuka ini belum diuji ulang).*
+- **Uji 5 Peserta Simulasi (`app_v1.py`):** Dikerjakan 10 judul per peserta (5 manual vs 5 bantuan model; data di `hasil_uji/uji_pengguna.csv` dan `hasil_uji/umpan_balik.csv`). Rata-rata ketepatan meningkat dari **64% (16/25, manual)** menjadi **80% (20/25, dengan bantuan)**, skor kemudahan rata-rata **4,4 / 5**, namun waktu per judul naik dari **5,6 detik** menjadi **6,4 detik**. Dari 5 saran model yang keliru, peserta mengoreksi **4 kasus**.
+- **Revisi 1 (`app.py`):** Menambahkan panduan singkat batas tiap kategori di menu *Asisten Redaksi* dan *Uji Pengguna*, serta catatan untuk memilih topik dominan pada judul ambigu *(dampak revisi antarmuka ini belum diuji ulang)*.
 
 ---
 
-## Cara Instalasi & Menjalankan Aplikasi
+## Keterbatasan Utama
+
+- Sampel uji pengguna hanya **5 peserta simulasi** dan **10 judul**, serta urutan/kesulitan set judul belum sepenuhnya seimbang; hasil **tidak dapat digeneralisasi**.
+- Ketepatan dengan bantuan (80%) masih setara dengan ketepatan model sendiri pada kasus uji yang sama, sehingga belum membuktikan kolaborasi manusia+model melampaui model saja.
+- Dataset hanya mencakup periode **Januari–Juni 2020** (didominasi topik pandemi COVID-19) dan dipisah dengan *random stratified split*, bukan pembagian kronologis.
+- Model berbasis frekuensi kata/sub-kata dari judul saja (tidak membaca isi artikel lengkap) dan memaksa prediksi *single-label*.
+- Kode/notebook EDA milik Anggota 1 belum tersedia di repositori (saat ini baru tersedia hasil visualisasi di `Exploratory data analysis.pdf`).
+
+---
+
+## Cara Instalasi & Menjalankan
+
+### 1. Menjalankan Aplikasi Streamlit (`app.py`)
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
+```
+
+### 2. Menguji Modul Prediksi Langsung (CLI)
+
+```bash
+python panduan_integrasi_streamlit.py
+```
+
+### 3. Menjalankan Ulang Notebook Eksperimen (Opsional)
+
+`requirements.txt` berisi dependensi minimum untuk aplikasi Streamlit. Jika ingin menjalankan ulang `Eksperimen_Model_dan_Evaluasi_Anggota2.ipynb`, pasang paket visualisasi/notebook tambahan:
+
+```bash
+pip install matplotlib seaborn jupyter
 ```
 
 ---
@@ -98,4 +151,6 @@ streamlit run app.py
 
 ## Penggunaan AI Generatif & Verifikasi
 
-AI generatif (**Gemini** dan **Claude**) digunakan sebagai alat bantu penyusunan kode eksperimen, pembuatan prototipe Streamlit, serta penyuntingan draf dokumentasi. Seluruh kode pelatihan, evaluasi pada 10.000 data uji, pemuatan model `.joblib`, aplikasi Streamlit, serta uji pengguna pada 5 peserta simulasi dijalankan dan diverifikasi secara langsung oleh anggota kelompok tanpa rekayasa data maupun hasil.
+Penggunaan AI Generatif & Verifikasi
+
+AI generatif (Gemini dan Claude) digunakan sebagai alat bantu penyusunan kode eksperimen, pembuatan prototipe Streamlit, serta penyuntingan draf dokumentasi. Seluruh kode pelatihan, evaluasi pada 10.000 data uji, pemuatan model .joblib, aplikasi Streamlit, serta uji pengguna pada 5 peserta simulasi dijalankan dan diverifikasi secara langsung oleh anggota kelompok tanpa rekayasa data maupun hasil.

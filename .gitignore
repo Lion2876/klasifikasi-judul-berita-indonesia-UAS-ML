@@ -3,5 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
-Paket_Serah_Terima_Anggota3/
-Paket_Serah_Terima_Anggota3.zip
+.venv/
