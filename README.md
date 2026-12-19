@@ -12,9 +12,9 @@ Proyek Akhir Machine Learning (**Informatika, Fakultas Teknik, Universitas Bengk
 
 | Anggota | Nama / NPM | Peran Utama | Berkas Kontribusi Utama |
 | :--- | :--- | :--- | :--- |
-| **Anggota 1** | Muhammad Abel Cakrawangsa (`G1A024077`) | Data & Masalah | `Latar_Belakang_Gambaran_dan_Tujuan_Sistem_ML.docx`, `Exploratory data analysis.pdf`, `train_5000.csv`, `test_10000.csv` *(catatan: kode/notebook EDA belum diunggah)* |
-| **Anggota 2** | Gusti Revalion Putrada (`G1A024081`) | Model & Evaluasi | `Eksperimen_Model_dan_Evaluasi_Anggota2.ipynb`, `best_model_news_classifier.joblib` (15,2 MB), `model_metadata.json`, `panduan_integrasi_streamlit.py`, `contoh_data_uji_prototipe.csv`, `Catatan_Serah_Terima_Anggota2_ke_Anggota3.pdf`, `visualisasi_evaluasi/*.png`, `Presentasi_Kelompok_ML.pptx` |
-| **Anggota 3** | Nayla Viona Azahra (`G1A024045`) | Produk & Pengguna | `Proposal_Kelompok_ML.docx`, `app_v1.py`, `app.py`, `hasil_uji/*.csv`, `Laporan_Kelompok_ML.docx`, `Logbook_dan_Refleksi_Kelompok_ML.docx` *(dokumen laporan & logbook direvisi bersama)* |
+| **Anggota 1** | Muhammad Abel Cakrawangsa (`G1A024077`) | Data & Masalah | `EDA_Dataset_Berita_Indonesia.ipynb`, `Exploratory data analysis.pdf`, `train_5000.csv`, `test_10000.csv` |
+| **Anggota 2** | Gusti Revalion Putrada (`G1A024081`) | Model & Evaluasi | `Eksperimen_Model_dan_Evaluasi.ipynb`, `best_model_news_classifier.joblib` (15,2 MB), `model_metadata.json`, `panduan_integrasi_streamlit.py`, `contoh_data_uji_prototipe.csv`, `visualisasi_evaluasi/*.png`, `PPT_ML_Kelmpok_2.pptx` |
+| **Anggota 3** | Nayla Viona Azahra (`G1A024045`) | Produk & Pengguna | `Proposal_ML_Kelompok_2.docx`, `app_v1.py`, `app.py`, `hasil_uji/*.csv`, `Laporan_ML_Kelompok_2.docx`, `Logbook_dan_Refleksi_ML_Kelompok_2.docx` *(dokumen laporan & logbook direvisi bersama)* |
 
 ---
 
@@ -22,12 +22,13 @@ Proyek Akhir Machine Learning (**Informatika, Fakultas Teknik, Universitas Bengk
 
 | Berkas | Isi |
 | :--- | :--- |
-| `Proposal_Kelompok_ML.docx` | Proposal 1 halaman (masalah, asumsi awal, data, dua alternatif desain, inovasi, ukuran efektivitas) |
-| `Laporan_Kelompok_ML.docx` | Laporan kelompok lengkap (masalah, asumsi awal, alternatif desain, data, eksperimen, prototipe, efektivitas, revisi, keterbatasan, referensi) |
-| `Logbook_dan_Refleksi_Kelompok_ML.docx` | Lampiran A (ringkasan proposal & logbook kontribusi) dan Lampiran B (refleksi individu 200–300 kata & *peer assessment*) |
-| `Presentasi_Kelompok_ML.pptx` | Slide presentasi kelompok (8 slide) |
-| `Exploratory data analysis.pdf` | 4 visualisasi EDA dataset berita Indonesia (distribusi tanggal, kategori, kata tersering per kategori, panjang judul) |
-| `Eksperimen_Model_dan_Evaluasi_Anggota2.ipynb` | Notebook eksperimen, *tuning* 5-Fold Stratified CV, evaluasi multi-metrik, *error analysis*, dan ekspor model |
+| `Proposal_ML_Kelompok_2.docx` | Proposal 1 halaman (masalah, asumsi awal, data, dua alternatif desain, inovasi, ukuran efektivitas) |
+| `Laporan_ML_Kelompok_2.docx` | Laporan kelompok lengkap (masalah, asumsi awal, alternatif desain, data, eksperimen, prototipe, efektivitas, revisi, keterbatasan, referensi) |
+| `Logbook_dan_Refleksi_ML_Kelompok_2.docx` | Lampiran A (ringkasan proposal & logbook kontribusi) dan Lampiran B (refleksi individu 200–300 kata & *peer assessment*) |
+| `PPT_ML_Kelmpok_2.pptx` | Slide presentasi kelompok (8 slide) |
+| `EDA_Dataset_Berita_Indonesia.ipynb` | Notebook EDA lengkap (validasi kualitas data, anti-*leakage*, dan 4 visualisasi EDA tereksekusi) |
+| `Exploratory data analysis.pdf` | Ringkasan visual EDA dataset berita Indonesia (distribusi tanggal, kategori, kata tersering per kategori, panjang judul) |
+| `Eksperimen_Model_dan_Evaluasi.ipynb` | Notebook eksperimen, *tuning* 5-Fold Stratified CV, evaluasi multi-metrik, *error analysis*, dan ekspor model |
 
 ---
 
@@ -72,7 +73,7 @@ Pemilihan model dilakukan melalui **5-Fold Stratified Cross-Validation** pada `t
 Aplikasi Streamlit dibangun di `app.py` (memuat model melalui `panduan_integrasi_streamlit.py`) dengan fitur utama:
 - **Lampu Status Keyakinan Berjenjang:** 🔴 Wajib ditinjau (`confidence < 50%` atau judul $\le 4$ kata), 🟡 Periksa pilihan lain (`50–74%`, pilihan desain antarmuka), 🟢 Model cukup yakin ($\ge 75\%$).
 - **Rekomendasi Top-3 Kategori & Kata Penentu:** Menampilkan 3 kandidat kategori beserta bobot kata/sub-kata pendorong prediksi.
-- **Pencatatan Keputusan Akhir:** Pengguna tetap memilih kategori akhir yang disimpan ke `hasil_uji/log_keputusan.csv`.
+- **Pencatatan Keputusan Akhir:** Pengguna tetap memilih kategori akhir yang disimpan secara lokal saat aplikasi dijalankan.
 - **Uji 5 Peserta Simulasi (`app_v1.py`):** Dikerjakan 10 judul per peserta (5 manual vs 5 bantuan model; data di `hasil_uji/uji_pengguna.csv` dan `hasil_uji/umpan_balik.csv`). Rata-rata ketepatan meningkat dari **64% (16/25, manual)** menjadi **80% (20/25, dengan bantuan)**, skor kemudahan rata-rata **4,4 / 5**, namun waktu per judul naik dari **5,6 detik** menjadi **6,4 detik**. Dari 5 saran model yang keliru, peserta mengoreksi **4 kasus**.
 - **Revisi 1 (`app.py`):** Menambahkan panduan singkat batas tiap kategori di menu *Asisten Redaksi* dan *Uji Pengguna*, serta catatan untuk memilih topik dominan pada judul ambigu *(dampak revisi antarmuka ini belum diuji ulang)*.
 
@@ -84,7 +85,6 @@ Aplikasi Streamlit dibangun di `app.py` (memuat model melalui `panduan_integrasi
 - Ketepatan dengan bantuan (80%) masih setara dengan ketepatan model sendiri pada kasus uji yang sama, sehingga belum membuktikan kolaborasi manusia+model melampaui model saja.
 - Dataset hanya mencakup periode **Januari–Juni 2020** (didominasi topik pandemi COVID-19) dan dipisah dengan *random stratified split*, bukan pembagian kronologis.
 - Model berbasis frekuensi kata/sub-kata dari judul saja (tidak membaca isi artikel lengkap) dan memaksa prediksi *single-label*.
-- Kode/notebook EDA milik Anggota 1 belum tersedia di repositori (saat ini baru tersedia hasil visualisasi di `Exploratory data analysis.pdf`).
 
 ---
 
@@ -103,9 +103,9 @@ streamlit run app.py
 python panduan_integrasi_streamlit.py
 ```
 
-### 3. Menjalankan Ulang Notebook Eksperimen (Opsional)
+### 3. Menjalankan Ulang Notebook EDA & Eksperimen (Opsional)
 
-`requirements.txt` berisi dependensi minimum untuk aplikasi Streamlit. Jika ingin menjalankan ulang `Eksperimen_Model_dan_Evaluasi_Anggota2.ipynb`, pasang paket visualisasi/notebook tambahan:
+`requirements.txt` berisi dependensi minimum untuk aplikasi Streamlit. Jika ingin menjalankan ulang `EDA_Dataset_Berita_Indonesia.ipynb` atau `Eksperimen_Model_dan_Evaluasi.ipynb`, pasang paket visualisasi/notebook tambahan:
 
 ```bash
 pip install matplotlib seaborn jupyter
@@ -119,14 +119,13 @@ pip install matplotlib seaborn jupyter
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── Proposal_Kelompok_ML.docx
-├── Laporan_Kelompok_ML.docx
-├── Logbook_dan_Refleksi_Kelompok_ML.docx
-├── Presentasi_Kelompok_ML.pptx
-├── Latar_Belakang_Gambaran_dan_Tujuan_Sistem_ML.docx
+├── Proposal_ML_Kelompok_2.docx
+├── Laporan_ML_Kelompok_2.docx
+├── Logbook_dan_Refleksi_ML_Kelompok_2.docx
+├── PPT_ML_Kelmpok_2.pptx
+├── EDA_Dataset_Berita_Indonesia.ipynb
 ├── Exploratory data analysis.pdf
-├── Eksperimen_Model_dan_Evaluasi_Anggota2.ipynb
-├── Catatan_Serah_Terima_Anggota2_ke_Anggota3.pdf
+├── Eksperimen_Model_dan_Evaluasi.ipynb
 ├── train_5000.csv
 ├── test_10000.csv
 ├── contoh_data_uji_prototipe.csv
@@ -136,7 +135,6 @@ pip install matplotlib seaborn jupyter
 ├── app.py
 ├── app_v1.py
 ├── hasil_uji/
-│   ├── log_keputusan.csv
 │   ├── uji_pengguna.csv
 │   └── umpan_balik.csv
 └── visualisasi_evaluasi/
@@ -151,6 +149,4 @@ pip install matplotlib seaborn jupyter
 
 ## Penggunaan AI Generatif & Verifikasi
 
-Penggunaan AI Generatif & Verifikasi
-
-AI generatif (Gemini dan Claude) digunakan sebagai alat bantu penyusunan kode eksperimen, pembuatan prototipe Streamlit, serta penyuntingan draf dokumentasi. Seluruh kode pelatihan, evaluasi pada 10.000 data uji, pemuatan model .joblib, aplikasi Streamlit, serta uji pengguna pada 5 peserta simulasi dijalankan dan diverifikasi secara langsung oleh anggota kelompok tanpa rekayasa data maupun hasil.
+AI generatif (Gemini dan Claude) digunakan sebagai alat bantu penyusunan kode eksperimen, pembuatan prototipe Streamlit, serta penyuntingan draf dokumentasi. Seluruh kode pelatihan, evaluasi pada 10.000 data uji, pemuatan model `.joblib`, aplikasi Streamlit, serta uji pengguna pada 5 peserta simulasi dijalankan dan diverifikasi secara langsung oleh anggota kelompok tanpa rekayasa data maupun hasil.
