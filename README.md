@@ -13,7 +13,7 @@ Proyek Akhir Machine Learning (**Informatika, Fakultas Teknik, Universitas Bengk
 | Anggota | Nama / NPM | Peran Utama | Berkas Kontribusi Utama |
 | :--- | :--- | :--- | :--- |
 | **Anggota 1** | Muhammad Abel Cakrawangsa (`G1A024077`) | Data & Masalah | `EDA_Dataset_Berita_Indonesia.ipynb`, `Exploratory data analysis.pdf`, `train_5000.csv`, `test_10000.csv` |
-| **Anggota 2** | Gusti Revalion Putrada (`G1A024081`) | Model & Evaluasi | `Eksperimen_Model_dan_Evaluasi.ipynb`, `best_model_news_classifier.joblib` (15,2 MB), `model_metadata.json`, `panduan_integrasi_streamlit.py`, `contoh_data_uji_prototipe.csv`, `visualisasi_evaluasi/*.png`, `PPT_ML_Kelmpok_2.pptx` |
+| **Anggota 2** | Gusti Revalion Putrada (`G1A024081`) | Model & Evaluasi | `Eksperimen_Model_dan_Evaluasi.ipynb`, `best_model_news_classifier.joblib` (15,2 MB), `model_metadata.json`, `panduan_integrasi_streamlit.py`, `contoh_data_uji_prototipe.csv`, `visualisasi_evaluasi/*.png`, `PPT_ML_Kelompok_2.pptx` |
 | **Anggota 3** | Nayla Viona Azahra (`G1A024045`) | Produk & Pengguna | `Proposal_ML_Kelompok_2.docx`, `app_v1.py`, `app.py`, `hasil_uji/*.csv`, `Laporan_ML_Kelompok_2.docx`, `Logbook_dan_Refleksi_ML_Kelompok_2.docx` *(dokumen laporan & logbook direvisi bersama)* |
 
 ---
@@ -25,7 +25,7 @@ Proyek Akhir Machine Learning (**Informatika, Fakultas Teknik, Universitas Bengk
 | `Proposal_ML_Kelompok_2.docx` | Proposal 1 halaman (masalah, asumsi awal, data, dua alternatif desain, inovasi, ukuran efektivitas) |
 | `Laporan_ML_Kelompok_2.docx` | Laporan kelompok lengkap (masalah, asumsi awal, alternatif desain, data, eksperimen, prototipe, efektivitas, revisi, keterbatasan, referensi) |
 | `Logbook_dan_Refleksi_ML_Kelompok_2.docx` | Lampiran A (ringkasan proposal & logbook kontribusi) dan Lampiran B (refleksi individu 200–300 kata & *peer assessment*) |
-| `PPT_ML_Kelmpok_2.pptx` | Slide presentasi kelompok (8 slide) |
+| `PPT_ML_Kelompok_2.pptx` | Slide presentasi kelompok (8 slide) |
 | `EDA_Dataset_Berita_Indonesia.ipynb` | Notebook EDA lengkap (validasi kualitas data, anti-*leakage*, dan 4 visualisasi EDA tereksekusi) |
 | `Exploratory data analysis.pdf` | Ringkasan visual EDA dataset berita Indonesia (distribusi tanggal, kategori, kata tersering per kategori, panjang judul) |
 | `Eksperimen_Model_dan_Evaluasi.ipynb` | Notebook eksperimen, *tuning* 5-Fold Stratified CV, evaluasi multi-metrik, *error analysis*, dan ekspor model |
@@ -74,6 +74,7 @@ Aplikasi Streamlit dibangun di `app.py` (memuat model melalui `panduan_integrasi
 - **Lampu Status Keyakinan Berjenjang:** 🔴 Wajib ditinjau (`confidence < 50%` atau judul $\le 4$ kata), 🟡 Periksa pilihan lain (`50–74%`, pilihan desain antarmuka), 🟢 Model cukup yakin ($\ge 75\%$).
 - **Rekomendasi Top-3 Kategori & Kata Penentu:** Menampilkan 3 kandidat kategori beserta bobot kata/sub-kata pendorong prediksi.
 - **Pencatatan Keputusan Akhir:** Pengguna tetap memilih kategori akhir yang disimpan secara lokal saat aplikasi dijalankan.
+- **Fitur Demo Presentasi:** Tersedia 4 tombol contoh judul cepat (*Jelas 🟢*, *Ambigu 🟡*, *Pendek 🔴*, *Uji Typo*) serta *checkbox* **Mode demo (jangan simpan)** di *sidebar* agar data asli di `hasil_uji/` tidak tercampur saat demo.
 - **Uji 5 Peserta Simulasi (`app_v1.py`):** Dikerjakan 10 judul per peserta (5 manual vs 5 bantuan model; data di `hasil_uji/uji_pengguna.csv` dan `hasil_uji/umpan_balik.csv`). Rata-rata ketepatan meningkat dari **64% (16/25, manual)** menjadi **80% (20/25, dengan bantuan)**, skor kemudahan rata-rata **4,4 / 5**, namun waktu per judul naik dari **5,6 detik** menjadi **6,4 detik**. Dari 5 saran model yang keliru, peserta mengoreksi **4 kasus**.
 - **Revisi 1 (`app.py`):** Menambahkan panduan singkat batas tiap kategori di menu *Asisten Redaksi* dan *Uji Pengguna*, serta catatan untuk memilih topik dominan pada judul ambigu *(dampak revisi antarmuka ini belum diuji ulang)*.
 
@@ -122,7 +123,7 @@ pip install matplotlib seaborn jupyter
 ├── Proposal_ML_Kelompok_2.docx
 ├── Laporan_ML_Kelompok_2.docx
 ├── Logbook_dan_Refleksi_ML_Kelompok_2.docx
-├── PPT_ML_Kelmpok_2.pptx
+├── PPT_ML_Kelompok_2.pptx
 ├── EDA_Dataset_Berita_Indonesia.ipynb
 ├── Exploratory data analysis.pdf
 ├── Eksperimen_Model_dan_Evaluasi.ipynb
