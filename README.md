@@ -69,6 +69,7 @@ streamlit run app.py
 ├── Proposal_Kelompok_ML.docx
 ├── Laporan_Kelompok_ML.docx
 ├── Logbook_dan_Refleksi_Kelompok_ML.docx
+├── Presentasi_Kelompok_ML.pptx
 ├── Latar_Belakang_Gambaran_dan_Tujuan_Sistem_ML.docx
 ├── Exploratory data analysis.pdf
 ├── Eksperimen_Model_dan_Evaluasi_Anggota2.ipynb
